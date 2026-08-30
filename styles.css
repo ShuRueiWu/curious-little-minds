@@ -79,6 +79,10 @@ select { width: 100%; min-height: 44px; padding: 8px 9px; border: 1px solid var(
 .primary-button { background: var(--coral); color: #fff; box-shadow: 0 8px 18px rgba(233,112,87,.22); }
 .primary-button:hover, .secondary-button:hover { transform: translateY(-1px); }
 .primary-button.is-flipped { background: var(--blue); box-shadow: 0 8px 18px rgba(92,143,156,.22); }
+.next-mode-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin: -18px 0 28px; color: var(--muted); font-size: .8rem; }
+.mode-toggle { min-height: 38px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,253,248,.7); color: var(--muted); font-size: .8rem; font-weight: 800; }
+.mode-toggle:hover { background: #fff; }
+.mode-toggle.is-on { border-color: rgba(233,112,87,.45); background: #fff0e9; color: var(--coral-dark); }
 
 .footer-note { padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted); }
 .footer-note span { color: var(--coral-dark); font-size: .76rem; font-weight: 850; letter-spacing: .08em; }
@@ -96,4 +100,5 @@ select { width: 100%; min-height: 44px; padding: 8px 9px; border: 1px solid var(
   .card-top { margin-bottom: 30px; }
   .card-bottom { align-items: flex-start; flex-direction: column; }
   .done-button { width: 100%; }
+  .next-mode-row { margin-top: -19px; }
 }

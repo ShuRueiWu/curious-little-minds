@@ -6,6 +6,7 @@
     visibleCards: [],
     currentIndex: 0,
     flipped: false,
+    randomNext: localStorage.getItem("curious-kids-random-next") === "true",
     completed: new Set(JSON.parse(localStorage.getItem("curious-kids-completed") || "[]"))
   };
 
@@ -17,6 +18,7 @@
   const flipButton = $("#flipButton");
   const previousButton = $("#previousButton");
   const nextButton = $("#nextButton");
+  const randomNextToggle = $("#randomNextToggle");
   const randomButton = $("#randomButton");
   const clearButton = $("#clearButton");
   const resultCount = $("#resultCount");
@@ -45,6 +47,14 @@
   function updateProgress() {
     doneCount.textContent = state.completed.size;
     totalCount.textContent = state.allCards.length || 500;
+  }
+
+  function updateNextMode() {
+    randomNextToggle.textContent = `下一張隨機：${state.randomNext ? "開" : "關"}`;
+    randomNextToggle.setAttribute("aria-pressed", String(state.randomNext));
+    randomNextToggle.classList.toggle("is-on", state.randomNext);
+    nextButton.setAttribute("aria-label", state.randomNext ? "隨機下一張" : "下一張");
+    nextButton.title = state.randomNext ? "隨機下一張" : "下一張";
   }
 
   function showToast(message) {
@@ -154,6 +164,7 @@
 
   function move(step) {
     if (!state.visibleCards.length) return;
+    if (step > 0 && state.randomNext) return randomCard();
     state.currentIndex = (state.currentIndex + step + state.visibleCards.length) % state.visibleCards.length;
     state.flipped = false;
     renderCard();
@@ -189,6 +200,12 @@
   flipButton.addEventListener("click", () => { state.flipped = !state.flipped; renderCard(); });
   previousButton.addEventListener("click", () => move(-1));
   nextButton.addEventListener("click", () => move(1));
+  randomNextToggle.addEventListener("click", () => {
+    state.randomNext = !state.randomNext;
+    localStorage.setItem("curious-kids-random-next", String(state.randomNext));
+    updateNextMode();
+    showToast(state.randomNext ? "已開啟隨機下一張" : "已恢復依序下一張");
+  });
   randomButton.addEventListener("click", randomCard);
   clearButton.addEventListener("click", () => {
     if (!state.completed.size) return showToast("目前沒有完成記號");
@@ -198,5 +215,6 @@
     showToast("已清除所有完成記號");
   });
 
+  updateNextMode();
   init();
 })();
