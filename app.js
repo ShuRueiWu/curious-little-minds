@@ -19,6 +19,8 @@
   const previousButton = $("#previousButton");
   const nextButton = $("#nextButton");
   const randomNextToggle = $("#randomNextToggle");
+  const randomNextStatus = $("#randomNextStatus");
+  const switchControl = randomNextToggle.closest(".switch-control");
   const randomButton = $("#randomButton");
   const clearButton = $("#clearButton");
   const resultCount = $("#resultCount");
@@ -50,9 +52,10 @@
   }
 
   function updateNextMode() {
-    randomNextToggle.textContent = `下一張隨機：${state.randomNext ? "開" : "關"}`;
-    randomNextToggle.setAttribute("aria-pressed", String(state.randomNext));
-    randomNextToggle.classList.toggle("is-on", state.randomNext);
+    randomNextToggle.checked = state.randomNext;
+    randomNextToggle.setAttribute("aria-checked", String(state.randomNext));
+    randomNextStatus.textContent = state.randomNext ? "開" : "關";
+    switchControl.classList.toggle("is-on", state.randomNext);
     nextButton.setAttribute("aria-label", state.randomNext ? "隨機下一張" : "下一張");
     nextButton.title = state.randomNext ? "隨機下一張" : "下一張";
   }
@@ -200,8 +203,8 @@
   flipButton.addEventListener("click", () => { state.flipped = !state.flipped; renderCard(); });
   previousButton.addEventListener("click", () => move(-1));
   nextButton.addEventListener("click", () => move(1));
-  randomNextToggle.addEventListener("click", () => {
-    state.randomNext = !state.randomNext;
+  randomNextToggle.addEventListener("change", () => {
+    state.randomNext = randomNextToggle.checked;
     localStorage.setItem("curious-kids-random-next", String(state.randomNext));
     updateNextMode();
     showToast(state.randomNext ? "已開啟隨機下一張" : "已恢復依序下一張");

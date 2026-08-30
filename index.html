@@ -69,8 +69,13 @@
       <button class="round-button" id="nextButton" type="button" aria-label="下一張">→</button>
     </nav>
     <div class="next-mode-row">
-      <span>下一張模式</span>
-      <button class="mode-toggle" id="randomNextToggle" type="button" aria-pressed="false">下一張隨機：關</button>
+      <span class="next-mode-title">下一張</span>
+      <label class="switch-control">
+        <span class="switch-text">隨機</span>
+        <input id="randomNextToggle" type="checkbox" role="switch" aria-label="下一張隨機" aria-checked="false">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span id="randomNextStatus" class="switch-status">關</span>
+      </label>
     </div>
 
     <footer class="footer-note">
