@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "deckSize": 200,
+  "decks": [
+    {
+      "id": "34-01",
+      "age": "3-4",
+      "name": "第 1 組｜小小發現",
+      "file": "decks/age-3-4-01.json",
+      "count": 200
+    },
+    {
+      "id": "34-02",
+      "age": "3-4",
+      "name": "第 2 組｜小小發現",
+      "file": "decks/age-3-4-02.json",
+      "count": 200
+    },
+    {
+      "id": "34-03",
+      "age": "3-4",
+      "name": "第 3 組｜小小發現",
+      "file": "decks/age-3-4-03.json",
+      "count": 200
+    },
+    {
+      "id": "45-01",
+      "age": "4-5",
+      "name": "第 1 組｜勇敢探索",
+      "file": "decks/age-4-5-01.json",
+      "count": 200
+    },
+    {
+      "id": "45-02",
+      "age": "4-5",
+      "name": "第 2 組｜勇敢探索",
+      "file": "decks/age-4-5-02.json",
+      "count": 200
+    },
+    {
+      "id": "45-03",
+      "age": "4-5",
+      "name": "第 3 組｜勇敢探索",
+      "file": "decks/age-4-5-03.json",
+      "count": 200
+    }
+  ]
+}

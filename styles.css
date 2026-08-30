@@ -41,7 +41,7 @@ h1 { margin-bottom: 2px; font-family: Georgia, "Noto Serif TC", serif; font-size
 button:focus-visible, select:focus-visible { outline: 3px solid rgba(233,112,87,.36); outline-offset: 3px; }
 
 .filter-panel { margin-bottom: 18px; padding: 15px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,253,248,.62); }
-.filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .filter-row label > span { display: block; margin: 0 0 5px 2px; color: var(--muted); font-size: .72rem; font-weight: 750; }
 select { width: 100%; min-height: 44px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); color: var(--ink); }
 .filter-meta { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 12px; color: var(--muted); font-size: .8rem; }
@@ -97,6 +97,10 @@ select { width: 100%; min-height: 44px; padding: 8px 9px; border: 1px solid var(
 .footer-note p { margin: 5px 0 0; font-size: .86rem; }
 .toast { position: fixed; right: 18px; bottom: 20px; z-index: 3; max-width: calc(100% - 36px); padding: 11px 15px; border-radius: 12px; background: var(--ink); color: white; font-size: .86rem; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 760px) {
+  .filter-row { grid-template-columns: repeat(2, 1fr); }
+}
 
 @media (max-width: 590px) {
   .app-shell { width: min(100% - 22px, 760px); padding-top: 20px; }

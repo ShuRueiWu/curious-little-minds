@@ -4,7 +4,7 @@
 
 ## 開啟方式
 
-因為網頁會用 `fetch` 讀取 `data/cards.json`，不要直接雙擊 `index.html`。在此資料夾啟動簡易 HTTP server：
+因為網頁會用 `fetch` 讀取牌組 JSON，不能直接雙擊 `index.html`。在此資料夾啟動簡易 HTTP server：
 
 ```bash
 python3 -m http.server 8000
@@ -14,7 +14,7 @@ python3 -m http.server 8000
 
 ## 內容資料庫
 
-`data/cards.json` 是內容 SSOT。每張卡包含：
+`data/decks.json` 是牌組目錄；`data/decks/` 下每個 JSON 是一個牌組，固定 200 張。現在共有 6 組：3–4 歲 3 組、4–5 歲 3 組。每張卡包含：
 
 - `id`：唯一識別碼
 - `age`：`3-4` 或 `4-5`
@@ -25,7 +25,7 @@ python3 -m http.server 8000
 - `parent_tip`：親子引導
 - `illustration`：未來製作插圖時使用的原創畫面需求
 
-新增或修改內容時，只需改 `cards.json`；目前互動層會自動讀取題目、篩選選項與卡片數量。
+新增或修改牌組內容時，修改對應的 `data/decks/*.json`，並同步維持 `data/decks.json` 的牌組名稱、路徑與 `count: 200`。互動層會自動讀取題目、篩選選項與目前牌組卡片數量。`data/legacy/cards-500.json` 是舊版資料備份，不會被網站載入。
 
 ## 目前互動
 
