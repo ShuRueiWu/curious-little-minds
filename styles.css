@@ -34,13 +34,9 @@ h1 { margin-bottom: 2px; font-family: Georgia, "Noto Serif TC", serif; font-size
 .progress-pill { display: grid; grid-template-columns: auto auto auto; align-items: baseline; gap: 3px; min-width: 88px; padding: 10px 13px 9px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,253,248,.7); color: var(--coral-dark); font-weight: 800; text-align: center; }
 .progress-pill small { grid-column: 1 / -1; color: var(--muted); font-size: .68rem; font-weight: 600; }
 
-.intro-panel { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 30px 0 16px; padding: 21px; border-radius: 24px; background: var(--blue-pale); }
-.intro-copy { display: flex; gap: 12px; align-items: flex-start; }
-.sun-mark { display: grid; place-items: center; flex: 0 0 31px; width: 31px; height: 31px; border-radius: 50%; background: var(--yellow); color: #765a13; }
-.intro-panel h2 { margin-bottom: 4px; font-size: 1.18rem; }
-.intro-panel p { max-width: 530px; margin-bottom: 0; color: #4f676b; font-size: .91rem; }
 .secondary-button, .primary-button, .round-button, .text-button { border: 0; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
 .secondary-button { flex: 0 0 auto; min-height: 44px; padding: 9px 14px; border: 1px solid rgba(92,143,156,.3); border-radius: 12px; background: transparent; color: #3e707a; font-weight: 750; }
+.secondary-button.compact { min-height: 34px; padding: 5px 10px; border-radius: 9px; font-size: .78rem; }
 .secondary-button:hover, .text-button:hover { background: rgba(92,143,156,.1); }
 button:focus-visible, select:focus-visible { outline: 3px solid rgba(233,112,87,.36); outline-offset: 3px; }
 
@@ -49,7 +45,11 @@ button:focus-visible, select:focus-visible { outline: 3px solid rgba(233,112,87,
 label span { display: block; margin: 0 0 5px 2px; color: var(--muted); font-size: .72rem; font-weight: 750; }
 select { width: 100%; min-height: 44px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); color: var(--ink); }
 .filter-meta { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 12px; color: var(--muted); font-size: .8rem; }
+.filter-actions { display: flex; align-items: center; gap: 6px; }
 .text-button { min-height: 34px; padding: 4px 8px; border-radius: 8px; background: transparent; color: var(--blue); font-size: .78rem; }
+.hint-panel { margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,253,248,.55); color: var(--muted); font-size: .84rem; }
+.hint-panel summary { color: var(--blue); cursor: pointer; font-weight: 800; }
+.hint-panel p { max-width: 650px; margin: 8px 0 2px; }
 
 .card-area { min-height: 405px; }
 .loading-card, .empty-card, .error-card { display: grid; place-items: center; min-height: 405px; padding: 30px; border: 1px dashed var(--line); border-radius: 27px; color: var(--muted); text-align: center; }
@@ -92,10 +92,9 @@ select { width: 100%; min-height: 44px; padding: 8px 9px; border: 1px solid var(
 
 @media (max-width: 590px) {
   .app-shell { width: min(100% - 22px, 760px); padding-top: 20px; }
-  .intro-panel { align-items: flex-start; flex-direction: column; margin-top: 24px; padding: 17px; }
-  .secondary-button { width: 100%; }
   .filter-row { grid-template-columns: 1fr; gap: 8px; }
-  .filter-meta { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .filter-meta { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .filter-actions { width: 100%; justify-content: space-between; }
   .learning-card, .loading-card, .empty-card, .error-card { min-height: 450px; }
   .card-top { margin-bottom: 30px; }
   .card-bottom { align-items: flex-start; flex-direction: column; }

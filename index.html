@@ -22,17 +22,6 @@
       </div>
     </header>
 
-    <section class="intro-panel" aria-labelledby="intro-title">
-      <div class="intro-copy">
-        <span class="sun-mark" aria-hidden="true">✦</span>
-        <div>
-          <h2 id="intro-title">今天想探索什麼？</h2>
-          <p>先和孩子聊聊，再翻卡看看家長小提示。英文不用考試，聽、指、說、動一動都算學習。</p>
-        </div>
-      </div>
-      <button class="secondary-button" id="randomButton" type="button">隨機抽一張</button>
-    </section>
-
     <section class="filter-panel" aria-label="卡片篩選">
       <div class="filter-row">
         <label>
@@ -58,9 +47,17 @@
       </div>
       <div class="filter-meta">
         <span id="resultCount">正在載入卡片…</span>
-        <button class="text-button" id="clearButton" type="button">清除完成記號</button>
+        <div class="filter-actions">
+          <button class="secondary-button compact" id="randomButton" type="button">隨機抽一張</button>
+          <button class="text-button" id="clearButton" type="button">清除完成記號</button>
+        </div>
       </div>
     </section>
+
+    <details class="hint-panel">
+      <summary>給大人的提示</summary>
+      <p>先和孩子聊聊，再翻卡看看家長小提示。英文不用考試，聽、指、說、動一動都算學習。</p>
+    </details>
 
     <section id="cardArea" class="card-area" aria-live="polite">
       <div class="loading-card">正在準備今天的探索…</div>
