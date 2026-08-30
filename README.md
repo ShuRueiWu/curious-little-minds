@@ -25,7 +25,7 @@ python3 -m http.server 8000
 - `parent_tip`：親子引導
 - `illustration`：未來製作插圖時使用的原創畫面需求
 
-新增或修改牌組內容時，修改對應的 `data/decks/*.json`，並同步維持 `data/decks.json` 的牌組名稱、路徑與 `count: 200`。互動層會自動讀取題目、篩選選項與目前牌組卡片數量。`data/legacy/cards-500.json` 是舊版資料備份，不會被網站載入。
+新增或修改牌組內容時，修改對應的 `data/decks/*.json`，並同步維持 `data/decks.json` 的牌組名稱、路徑與 `count: 200`。互動層會自動讀取題目、篩選選項與目前牌組卡片數量。`data/legacy/cards-500.json` 是舊版資料備份；根目錄的 `data/cards.json` 是給尚未更新的舊版 JavaScript 使用的相容備援，新版網站不會載入它。
 
 ## 目前互動
 

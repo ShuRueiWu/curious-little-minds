@@ -254,5 +254,8 @@ function buildDecks(originalCards) {
   return manifest;
 }
 
-const manifest = buildDecks(readOriginalCards());
+const originalCards = readOriginalCards();
+const manifest = buildDecks(originalCards);
+// Keep a 500-card compatibility response for browsers still running the pre-deck app.
+fs.writeFileSync(sourcePath, `${JSON.stringify(originalCards, null, 2)}\n`);
 console.log(`Built ${manifest.decks.length} decks, ${manifest.decks.reduce((sum, deck) => sum + deck.count, 0)} cards total.`);
