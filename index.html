@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="給 3–5 歲孩子的原創中英雙語親子學習卡。">
+  <title>小小好奇心｜中英雙語學習卡</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CURIOUS LITTLE MINDS</p>
+        <h1>小小好奇心</h1>
+        <p class="subtitle">3–5 歲親子中英雙語學習卡</p>
+      </div>
+      <div class="progress-pill" aria-live="polite">
+        <span id="doneCount">0</span><span>/</span><span id="totalCount">500</span>
+        <small>已完成</small>
+      </div>
+    </header>
+
+    <section class="intro-panel" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <span class="sun-mark" aria-hidden="true">✦</span>
+        <div>
+          <h2 id="intro-title">今天想探索什麼？</h2>
+          <p>先和孩子聊聊，再翻卡看看家長小提示。英文不用考試，聽、指、說、動一動都算學習。</p>
+        </div>
+      </div>
+      <button class="secondary-button" id="randomButton" type="button">隨機抽一張</button>
+    </section>
+
+    <section class="filter-panel" aria-label="卡片篩選">
+      <div class="filter-row">
+        <label>
+          <span>年齡</span>
+          <select id="ageFilter">
+            <option value="all">全部年齡</option>
+            <option value="3-4">3–4 歲</option>
+            <option value="4-5">4–5 歲</option>
+          </select>
+        </label>
+        <label>
+          <span>主題</span>
+          <select id="themeFilter">
+            <option value="all">全部主題</option>
+          </select>
+        </label>
+        <label>
+          <span>玩法</span>
+          <select id="typeFilter">
+            <option value="all">全部玩法</option>
+          </select>
+        </label>
+      </div>
+      <div class="filter-meta">
+        <span id="resultCount">正在載入卡片…</span>
+        <button class="text-button" id="clearButton" type="button">清除完成記號</button>
+      </div>
+    </section>
+
+    <section id="cardArea" class="card-area" aria-live="polite">
+      <div class="loading-card">正在準備今天的探索…</div>
+    </section>
+
+    <nav class="card-controls" aria-label="卡片控制">
+      <button class="round-button" id="previousButton" type="button" aria-label="上一張">←</button>
+      <button class="primary-button" id="flipButton" type="button">看答案與玩法</button>
+      <button class="round-button" id="nextButton" type="button" aria-label="下一張">→</button>
+    </nav>
+
+    <footer class="footer-note">
+      <span>給大人的一句話</span>
+      <p>孩子不一定要答對；能觀察、表達、提問和一起玩，就是這張卡的目的。</p>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
