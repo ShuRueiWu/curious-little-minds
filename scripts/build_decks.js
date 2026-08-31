@@ -23,6 +23,154 @@ const ENGLISH_REPAIRS = {
   B38: "Can you show one side of your body?"
 };
 
+const ANIMAL_BEHAVIOR_EN = {
+  "發出 moo 聲": "say moo",
+  "發出 meow 聲": "say meow",
+  "發出 woof 聲": "say woof",
+  "在水裡游": "swim in water",
+  "飛到巢裡": "fly to a nest",
+  "在水中游": "swim in water",
+  "跳過草地": "hop across grass",
+  "跳到池塘邊": "jump near a pond",
+  "拜訪花朵": "visit flowers",
+  "用翅膀飛": "fly with wings",
+  "背著硬殼": "carry a hard shell",
+  "用鼻子喝水": "drink with its trunk",
+  "伸長脖子吃葉子": "reach leaves with a long neck",
+  "在冷水裡游": "swim in cold water",
+  "爬上樹": "climb a tree",
+  "在草地上跑": "run across grass",
+  "慢慢爬": "move slowly",
+  "在夜裡看東西": "see at night",
+  "在海裡游": "swim in the sea",
+  "搬小食物": "carry tiny food"
+};
+
+const EVERYDAY_ACTION_EN = {
+  "刷牙": "brush our teeth",
+  "遮雨": "keep us dry in the rain",
+  "裝水": "hold water",
+  "舀食物": "scoop food",
+  "擦乾手": "dry our hands",
+  "保暖": "keep us warm",
+  "裝東西": "carry our things",
+  "關好袋子": "close a bag",
+  "看時間": "tell the time",
+  "讓頭休息": "rest our head",
+  "蓋住身體": "cover our body",
+  "叉起食物": "pick up food",
+  "洗手": "wash our hands",
+  "擦鼻子": "wipe our nose",
+  "裝湯": "hold soup",
+  "照亮桌面": "light up a table",
+  "打開鎖": "open a lock",
+  "裝玩具": "hold toys",
+  "保護衣服": "protect our clothes",
+  "遮住陽光": "block the sunlight"
+};
+
+const BODY_ACTION_EN = {
+  "看見顏色": "see colors",
+  "聽見聲音": "hear sounds",
+  "聞到氣味": "smell things",
+  "嚐到味道": "taste food",
+  "拿住東西": "hold things",
+  "幫助走路": "help us walk",
+  "彎曲腿": "bend our legs",
+  "彎曲手臂": "bend our arms",
+  "指出方向": "point the way",
+  "咀嚼食物": "chew food",
+  "保護頭部": "protect our head",
+  "感覺觸碰": "feel a touch",
+  "跳動": "beat",
+  "幫助呼吸": "help us breathe",
+  "背著小包": "carry a small bag",
+  "說話": "talk",
+  "轉動頭部": "turn our head",
+  "消化食物": "digest food",
+  "幫助平衡": "help us balance",
+  "露出笑容": "show a smile"
+};
+
+const NATURE_ACTION_EN = {
+  "照亮白天": "light up the daytime",
+  "陪伴夜晚": "be with us at night",
+  "帶來陰影": "make a shadow",
+  "弄濕地面": "make the ground wet",
+  "吹動葉子": "move the leaves",
+  "出現很多顏色": "show many colors",
+  "跟著光線出現": "appear with light",
+  "映出天空": "reflect the sky",
+  "長成植物": "grow into a plant",
+  "吸引昆蟲": "attract insects",
+  "讓空氣變冷": "make the air cold",
+  "發出很大的聲音": "make a loud sound",
+  "發出明亮的光": "make a bright light",
+  "流動前進": "flow along",
+  "推動海浪": "push the waves",
+  "高高站著": "stand tall",
+  "讓根固定": "hold roots in place",
+  "摸起來硬硬的": "feel hard",
+  "可能變換顏色": "possibly change color",
+  "讓遠處看不清楚": "make faraway things hard to see"
+};
+
+function repairOriginalCard(card) {
+  let promptEn = ENGLISH_REPAIRS[card.id] || card.prompt_en;
+  const animalMatch = /^哪一種動物會(.+?)？$/.exec(card.prompt_zh);
+  const itemMatch = /^哪一樣東西可以(.+?)？$/.exec(card.prompt_zh);
+  const bodyMatch = /^我們用哪裡來(.+?)？$/.exec(card.prompt_zh);
+  const natureMatch = /^什麼會(.+?)？$/.exec(card.prompt_zh);
+
+  if (animalMatch && ANIMAL_BEHAVIOR_EN[animalMatch[1]]) {
+    promptEn = `Which animal can ${ANIMAL_BEHAVIOR_EN[animalMatch[1]]}?`;
+  } else if (itemMatch && EVERYDAY_ACTION_EN[itemMatch[1]]) {
+    promptEn = `What can we use to ${EVERYDAY_ACTION_EN[itemMatch[1]]}?`;
+  } else if (bodyMatch && BODY_ACTION_EN[bodyMatch[1]]) {
+    promptEn = `Which body part helps us ${BODY_ACTION_EN[bodyMatch[1]]}?`;
+  } else if (natureMatch && NATURE_ACTION_EN[natureMatch[1]]) {
+    promptEn = `What can ${NATURE_ACTION_EN[natureMatch[1]]}?`;
+  } else if (/^為什麼我們會用.+來(.+?)？$/.test(card.prompt_zh)) {
+    const action = /^為什麼我們會用.+來(.+?)？$/.exec(card.prompt_zh)[1];
+    promptEn = `Why do we use this item to ${EVERYDAY_ACTION_EN[action] || action}?`;
+  } else if (/^為什麼.+可以(.+?)？$/.test(card.prompt_zh)) {
+    const action = /^為什麼.+可以(.+?)？$/.exec(card.prompt_zh)[1];
+    promptEn = `Why can this body part ${BODY_ACTION_EN[action] || action}?`;
+  } else if (/^當你覺得.+，可以怎麼做？$/.test(card.prompt_zh)) {
+    promptEn = "What can you do when you feel this way?";
+  } else if (/^如果朋友覺得.+，你可以怎麼陪伴？$/.test(card.prompt_zh)) {
+    promptEn = "How can you comfort a friend who feels this way?";
+  } else if (/^為什麼.+需要(.+?)？$/.test(card.prompt_zh)) {
+    const behavior = /^為什麼.+需要(.+?)？$/.exec(card.prompt_zh)[1];
+    promptEn = `Why might an animal need to ${ANIMAL_BEHAVIOR_EN[behavior] || behavior}?`;
+  } else if (/^你怎麼知道.+正在(.+?)？$/.test(card.prompt_zh)) {
+    promptEn = "What clues show that something in nature is changing?";
+  } else if (/^哪一個是.+？它有什麼特徵？$/.test(card.prompt_zh)) {
+    promptEn = "Which one matches the shape or color? What do you notice?";
+  } else if (/^你可以用.+找到或創作什麼？$/.test(card.prompt_zh)) {
+    promptEn = "What can you find or create with this shape or color?";
+  } else if (/^請數一數：.+。$/.test(card.prompt_zh)) {
+    promptEn = "Can you count the objects?";
+  } else if (/^如果.+再增加一個，會變成什麼？$/.test(card.prompt_zh)) {
+    promptEn = "What number comes next if we add one more?";
+  } else if (/^什麼東西在.+？$/.test(card.prompt_zh)) {
+    promptEn = "Where is the object?";
+  } else if (/^你能用「.+」說一句話嗎？$/.test(card.prompt_zh)) {
+    promptEn = "Can you say where the object is?";
+  } else if (/^遇到.+，我們要怎麼做？$/.test(card.prompt_zh)) {
+    promptEn = "What should we do in this safety situation?";
+  } else if (/^為什麼遇到.+不能自己處理？$/.test(card.prompt_zh)) {
+    promptEn = "Why should we ask an adult for help in this situation?";
+  } else if (/^如果.+，你會怎麼用它？$/.test(card.prompt_zh)) {
+    promptEn = "What could you do in this pretend situation?";
+  } else if (/^請為「.+」的故事加上兩個細節。$/.test(card.prompt_zh)) {
+    promptEn = "What two details could you add to this story?";
+  }
+
+  const promptZh = /^什麼東西在.+？$/.test(card.prompt_zh) ? "這個東西在哪裡？" : card.prompt_zh;
+  return { ...card, prompt_zh: promptZh, prompt_en: promptEn };
+}
+
 const THEME_SPECS = [
   {
     theme: "生活日常",
@@ -173,10 +321,7 @@ const TEMPLATES = [
 
 function readOriginalCards() {
   const readablePath = fs.existsSync(sourcePath) ? sourcePath : legacyPath;
-  const cards = JSON.parse(fs.readFileSync(readablePath, "utf8")).map((card) => ({
-    ...card,
-    prompt_en: ENGLISH_REPAIRS[card.id] || card.prompt_en
-  }));
+  const cards = JSON.parse(fs.readFileSync(readablePath, "utf8")).map(repairOriginalCard);
   if (!Array.isArray(cards) || cards.length !== 500) throw new Error("原始資料必須正好包含 500 張卡片。");
   return cards;
 }
